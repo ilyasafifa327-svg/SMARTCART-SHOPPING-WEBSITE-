@@ -1,0 +1,2 @@
+import { Link } from 'react-router-dom'
+export default function CategoryCard({name,image,index}){return <Link to={`/shop?category=${encodeURIComponent(name)}`} className="category-card"><img src={image} alt={name} loading="lazy"/><span className="category-index">0{index+1}</span><div><h3>{name}</h3><span>Explore collection ↗</span></div></Link>}

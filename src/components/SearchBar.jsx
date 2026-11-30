@@ -1,0 +1,2 @@
+import { Search, X } from 'lucide-react'
+export default function SearchBar({value,onChange}){return <label className="search-field"><Search size={18}/><input value={value} onChange={e=>onChange(e.target.value)} placeholder="Search products, categories or keywords…"/>{value&&<button onClick={()=>onChange('')} aria-label="Clear search"><X size={17}/></button>}</label>}

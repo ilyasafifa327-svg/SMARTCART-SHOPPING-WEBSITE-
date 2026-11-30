@@ -1,0 +1,1 @@
+export default function Loading({ label = 'Curating your selection…' }) { return <div className="loading"><span className="spinner"/>{label}</div> }

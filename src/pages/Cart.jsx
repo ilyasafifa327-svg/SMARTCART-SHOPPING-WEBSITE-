@@ -1,0 +1,11 @@
+import { useContext } from 'react'
+import { Link } from 'react-router-dom'
+import { Minus, Plus, Trash2, ArrowRight } from 'lucide-react'
+import { CartContext } from '../context/CartContext'
+export default function Cart(){
+ const {cart,subtotal,changeQuantity,removeFromCart}=useContext(CartContext)
+ const shipping=subtotal>=2999||subtotal===0?0:149
+ return <main className="container page-shell"><div className="page-intro compact"><span className="eyebrow">YOUR SELECTION</span><h1>Shopping <em>bag.</em></h1><p>{cart.length} different items · {cart.reduce((n,p)=>n+p.quantity,0)} pieces</p></div>
+ {cart.length===0?<div className="empty-state"><span>♡</span><h2>Your bag is taking a little break.</h2><p>When something catches your eye, it will be waiting here.</p><Link to="/shop" className="btn btn-dark">Explore the shop <ArrowRight size={16}/></Link></div>:<div className="cart-layout"><div className="cart-items">{cart.map(item=><article className="cart-item" key={item.id}><img src={item.image} alt={item.name}/><div className="cart-item-info"><span className="eyebrow">{item.category}</span><h3>{item.name}</h3><strong>₹{item.price.toLocaleString('en-IN')}</strong><div className="quantity"><button onClick={()=>changeQuantity(item.id,-1)} aria-label="Decrease quantity"><Minus size={14}/></button><span>{item.quantity}</span><button onClick={()=>changeQuantity(item.id,1)} aria-label="Increase quantity"><Plus size={14}/></button></div></div><button className="remove-btn" onClick={()=>removeFromCart(item.id)} aria-label="Remove item"><Trash2 size={17}/></button></article>)}</div><aside className="order-summary"><span className="eyebrow">ORDER SUMMARY</span><h2>Your total</h2><div><span>Subtotal</span><strong>₹{subtotal.toLocaleString('en-IN')}</strong></div><div><span>Delivery</span><strong>{shipping===0?'Complimentary':`₹${shipping}`}</strong></div><div className="summary-total"><span>Total</span><strong>₹{(subtotal+shipping).toLocaleString('en-IN')}</strong></div><p>{subtotal<2999?`Add ₹${(2999-subtotal).toLocaleString('en-IN')} more for complimentary delivery.`:'Complimentary delivery unlocked.'}</p><Link to="/checkout" className="btn btn-dark full-btn">Continue to checkout <ArrowRight size={16}/></Link><Link to="/shop" className="continue-link">Continue browsing</Link></aside></div>}
+ </main>
+}
